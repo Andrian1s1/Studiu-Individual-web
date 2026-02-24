@@ -18,4 +18,7 @@ Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('dashboard', [AuthController::class, 'dashboard'])->name('dashboard')->middleware('auth');
 
-Route::resource('articole', ArticolController::class);
+// Quick delete route (GET) for local/dev convenience — confirms and deletes without CSRF.
+Route::get('articole/{articol}/sterge', [ArticolController::class, 'sterge'])->name('articole.sterge');
+
+Route::resource('articole', ArticolController::class)->parameters(['articole' => 'articol']);

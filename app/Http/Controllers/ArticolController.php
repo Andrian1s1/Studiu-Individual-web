@@ -84,4 +84,15 @@ class ArticolController extends Controller
     return redirect()->route('articole.index')
         ->with('success', 'Articol șters!');
     }
+
+    /**
+     * Quick delete via GET for local/dev convenience.
+     */
+    public function sterge(Articol $articol)
+    {
+        $articol->delete();
+
+        return redirect()->route('articole.index')
+            ->with('success', 'Articol șters!');
+    }
 }

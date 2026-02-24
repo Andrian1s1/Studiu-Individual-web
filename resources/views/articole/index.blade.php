@@ -21,11 +21,7 @@
             <div class="mt-3 text-end">
                 <a href="{{ route('articole.edit', $articol->id) }}" class="btn btn-warning me-2">Editează</a>
 
-                <form action="{{ route('articole.destroy', $articol->id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger">Șterge</button>
-                </form>
+                <a href="{{ route('articole.sterge', $articol->id) }}" class="btn btn-danger" onclick="return confirm('Sigur ștergi acest articol?')">Șterge</a>
             </div>
         </div>
     </div>
