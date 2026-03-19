@@ -24,7 +24,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => $data['password'],
+            'password' => \Illuminate\Support\Facades\Hash::make($data['password']),
         ]);
 
         Auth::login($user);

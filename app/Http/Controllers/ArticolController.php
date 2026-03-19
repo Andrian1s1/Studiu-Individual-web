@@ -4,9 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Articol;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class ArticolController extends Controller
 {
+    public function __construct()
+    {
+        // Any authenticated user can create/store articles; only admins can edit/delete
+        $this->middleware('auth')->only(['create', 'store']);
+        $this->middleware(\App\Http\Middleware\IsAdmin::class)->only([
+            'edit', 'update', 'destroy', 'sterge'
+        ]);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -35,7 +45,21 @@ class ArticolController extends Controller
         'autor' => 'required'
     ]);
 
-    Articol::create($request->all());
+    // Create the articol as before
+    $articol = Articol::create($request->all());
+
+    // If the user is authenticated, also create a corresponding event in the XAMPP MySQL DB
+    if (Auth::check()) {
+        DB::connection('mysql')->table('events')->insert([
+            'title' => $request->input('titlu'),
+            'description' => $request->input('continut'),
+            // set a valid date to satisfy NOT NULL constraint on the `events.date` column
+            'date' => now()->toDateString(),
+            'location' => $request->input('autor'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
 
     return redirect()->route('articole.index')
         ->with('success', 'Articol adăugat cu succes!');
@@ -46,7 +70,7 @@ class ArticolController extends Controller
      */
     public function show(Articol $articol)
     {
-        //
+        return view('articole.show', compact('articol'));
     }
 
     /**

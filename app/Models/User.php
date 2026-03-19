@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'is_admin',
     ];
 
     /**
@@ -38,6 +39,20 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'is_admin' => 'boolean',
+    ];
+
+    /**
+     * The attributes that should be hashed automatically.
+     *
+     * @var array
+     */
+    protected $hiddenHashed = [
+        'password',
+    ];
+
     protected function casts(): array
     {
         return [

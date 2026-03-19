@@ -2,12 +2,12 @@
 
 @section('content')
 <div class="container mt-4">
-    <h2>Register</h2>
+    <h2>Înregistrare</h2>
     <form method="POST" action="{{ route('register.post') }}">
         @csrf
 
         <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
+            <label for="name" class="form-label">Nume</label>
             <input id="name" type="text" class="form-control" name="name" value="{{ old('name') }}" required autofocus>
         </div>
 
@@ -17,17 +17,17 @@
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label">Parolă</label>
             <input id="password" type="password" class="form-control" name="password" required>
         </div>
 
         <div class="mb-3">
-            <label for="password_confirmation" class="form-label">Confirm Password</label>
+            <label for="password_confirmation" class="form-label">Confirmă parola</label>
             <input id="password_confirmation" type="password" class="form-control" name="password_confirmation" required>
         </div>
 
-        <button type="submit" class="btn btn-primary">Register</button>
-        <a href="{{ route('login') }}" class="btn btn-link">Login</a>
+        <button type="submit" class="btn btn-primary">Înregistrare</button>
+        <a href="{{ route('login') }}" class="btn btn-link">Autentificare</a>
     </form>
 </div>
 @endsection

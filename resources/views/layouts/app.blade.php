@@ -10,16 +10,18 @@
     <header style="padding:10px; border-bottom:1px solid #ccc;">
         <h1 style="display:inline-block; margin:0;">Blog Specializat</h1>
         <nav style="float:right;">
-            @auth
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button style="background:none;border:none;color:#007bff;cursor:pointer;">Logout</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}">Login</a>
-                <a href="{{ route('register') }}">Register</a>
-            @endauth
+                @auth
+                        <a href="{{ route('dashboard') }}">Panou</a>
+                        <a href="{{ route('articole.create') }}" style="margin-left:10px;">Adaugă articol</a>
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;margin-left:10px;">
+                            @csrf
+                            <button style="background:none;border:none;color:#007bff;cursor:pointer;">Deconectare</button>
+                        </form>
+                    @else
+                        <a href="{{ route('articole.index') }}">Vizualizează articole</a>
+                        <a href="{{ route('login') }}" style="margin-left:10px;">Autentificare</a>
+                        <a href="{{ route('register') }}" style="margin-left:10px;">Înregistrare</a>
+                    @endauth
         </nav>
     </header>
     <div class="container mt-4">
